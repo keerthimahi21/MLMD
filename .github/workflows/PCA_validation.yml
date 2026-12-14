@@ -1,6 +1,6 @@
 
 
-name: PCA Validation and Dimensionality Reduction
+name: PCA Data Validation and Dimensionality Reduction
 
 on:
   push:
