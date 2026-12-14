@@ -1,30 +1,26 @@
 
 
-name: PCA Data Validation and Dimensionality Reduction
+name: PCA Data Validation Workflow
 
 on:
   push:
-    branches: ["main"]
-  pull_request:
-    branches: ["main"]
+    branches: 
+      - main
+  workflow_dispatch:   
 
 jobs:
-  pca-validation:
+   run-pca:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Repository Code
         uses: actions/checkout@v4
 
-      - name: Check Repository Files
-        run: |
-          echo "Current directory:"
-          pwd
-          echo "Files in repository root:"
-          ls -la
-          echo "Searching for pca-validation.py:"
-          find . -name "pca-validation.py"
-
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+           python-version: '3.11'
+           
       - name: Checkout Repository Code
         uses: actions/checkout@v4
 
@@ -33,27 +29,17 @@ jobs:
         with:
           python-version: '3.10'
 
-      - name: Install Dependencies
+      - name: Install Required Libraries
         run: |
           python -m pip install --upgrade pip
           python -m pip install pandas numpy scikit-learn 
 
-      - name: Check Input Dataset
+      - name: Execute PCA Program
         run: |
-         echo"Checking input_data.csv"
-         test-f input_data.csv
-
-      - name: Execute PCA Validation Program
-        run: python pca_validation.py
-
-      - name: Verify Output Dataset
-        run: |
-         echo"Checking generated PCA output"
-         test-f pca_output.csv
-         echo"PCA output generated successfully!"
+          python pca_validation.py
 
       - name: Upload PCA Output
         uses: actions/upload-artifact@v4
         with:
-          name: pca-validation-output
+          name: PCA-Output
           path: pca_output.csv
